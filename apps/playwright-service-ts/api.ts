@@ -415,8 +415,8 @@ app.post('/scrape', async (req: Request, res: Response) => {
     );
   }
 
-  await initializeBrowser();
-
+  // createContext() launches or relaunches the browser inside the try below, so
+  // a failed launch gets the same JSON error as any other scrape failure.
   await pageSemaphore.acquire();
 
   let requestContext: BrowserContext | null = null;
